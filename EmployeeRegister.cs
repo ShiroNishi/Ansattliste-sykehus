@@ -6,7 +6,12 @@ namespace Ansattliste_sykehus
 {
     internal class EmployeeRegister
     {
+        public List<Employee> employees = new List<Employee>();
 
+        public EmployeeRegister()
+        {
+            generateDummyEmployees();
+        }
 
         public void AddEmployee(Employee employee) 
         //tar imot variabel employee av type Employee Class
@@ -15,6 +20,10 @@ namespace Ansattliste_sykehus
         }
         public void ShowAllEmployees()
         {
+            foreach (var employee in employees)
+            {
+                employee.PrintInfo();
+            }
         }
 
         public void ShowEmployeesOnDuty()
@@ -25,6 +34,11 @@ namespace Ansattliste_sykehus
         public void ShowEmployeesByDepartment(string department)
         {
 
+        }
+
+        public void generateDummyEmployees()
+        {
+            employees.Add(new Employee("Per", "Lege", "Blokk A", true));
         }
     }
 }
