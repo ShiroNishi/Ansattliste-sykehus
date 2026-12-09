@@ -44,6 +44,11 @@ namespace Ansattliste_sykehus
                     Console.ReadKey();
                     break;
                 case "4":
+                    Console.WriteLine("Skriv hvilken avdeling du vil se:");
+                    var department = Console.ReadLine();
+                    register.ShowEmployeesByDepartment(department);
+                    Console.WriteLine("\nTrykk på en tast for å gå tilbake til hovedmenyen");
+                    Console.ReadKey();
                     break;
                 default:
                     break;

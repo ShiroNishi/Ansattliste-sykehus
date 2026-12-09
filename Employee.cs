@@ -8,7 +8,7 @@ namespace Ansattliste_sykehus
     {
         private string _name;
         private string _role;
-        private string _department;
+        public string _department { get; private set; }
         public bool IsOnDuty;
 
         public Employee(string name, string role, string department, bool isOnDuty)
@@ -26,5 +26,6 @@ namespace Ansattliste_sykehus
             Console.WriteLine($"På jobb: {(IsOnDuty ? "Ja" : "Nei")}");        
         
         }
+
     }
 }

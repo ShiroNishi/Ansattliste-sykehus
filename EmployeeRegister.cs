@@ -39,6 +39,13 @@ namespace Ansattliste_sykehus
 
         public void ShowEmployeesByDepartment(string department)
         {
+            foreach (var employee in employees)
+            {
+                if (employee._department == department)
+                {
+                    employee.PrintInfo();
+                }
+            }
 
         }
 
