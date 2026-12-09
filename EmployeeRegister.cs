@@ -28,7 +28,13 @@ namespace Ansattliste_sykehus
 
         public void ShowEmployeesOnDuty()
         {
-
+            foreach (var employee in employees)
+            {
+                if (employee.IsOnDuty == true)
+                {
+                    employee.PrintInfo();
+                }
+            }
         }
 
         public void ShowEmployeesByDepartment(string department)

@@ -9,18 +9,22 @@ namespace Ansattliste_sykehus
         private string _name;
         private string _role;
         private string _department;
-        private bool _isOnDuty;
+        public bool IsOnDuty;
 
         public Employee(string name, string role, string department, bool isOnDuty)
         {
             _name = name;
             _role = role;
             _department = department;
-            _isOnDuty = isOnDuty;
+            IsOnDuty = isOnDuty;
         }
         public void PrintInfo()
         {
-            Console.WriteLine($"Navn: {_name}"); //gjør på resten og
+            Console.WriteLine($"\nNavn: {_name}");
+            Console.WriteLine($"Rolle: {_role}");
+            Console.WriteLine($"Avdeling: {_department}");
+            Console.WriteLine($"På jobb: {(IsOnDuty ? "Ja" : "Nei")}");        
+        
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Xml.Serialization;
 
 namespace Ansattliste_sykehus
 {
@@ -11,9 +13,9 @@ namespace Ansattliste_sykehus
         {
             while (true)
             {
-                Console.WriteLine("Velkommen!");
-                Console.WriteLine("Hva vil du gjøre?");
-                Console.WriteLine("  1. Legg til Ansatt");
+                Console.Clear();
+                Console.WriteLine("\nHva vil du gjøre?");
+                Console.WriteLine("  1. Legg til ansatt");
                 Console.WriteLine("  2. Vis alle ansatte");
                 Console.WriteLine("  3. Vis ansatte på vakt");
                 Console.WriteLine("  4. Vis ansatte på avdeling");
@@ -26,20 +28,58 @@ namespace Ansattliste_sykehus
 
         public void ChooseAction(string? choice)
         {
-            var result = choice switch //endre til den andre switchen/if
+            switch (choice)
             {
-                "1" => "",
-                "2" => register.ShowAllEmployees(),
-                "3" => "test3",
-                "4" => "test4",
-                _ => "Feil",
-            };
+                case "1":
+                    RegisterNewEmployee();
+                    break;
+                case "2":
+                    register.ShowAllEmployees();
+                    Console.WriteLine("\nTrykk på en tast for å gå tilbake til hovedmenyen");
+                    Console.ReadKey();
+                    break;
+                case "3":
+                    register.ShowEmployeesOnDuty();
+                    Console.WriteLine("\nTrykk på en tast for å gå tilbake til hovedmenyen");
+                    Console.ReadKey();
+                    break;
+                case "4":
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        public void RegisterNewEmployee()
+        {
+            string role = "";
+            Console.WriteLine("\nSkriv navn på ny ansatt:");
+            var name = Console.ReadLine();
+            Console.WriteLine($"\nVelg rolle for {name}:");
+            Console.WriteLine("  1. Lege");
+            Console.WriteLine("  2. Sykepleier");
+            var roleChoice = "";
+            while (roleChoice == "")
+            {
+                roleChoice = Console.ReadLine(); //ReadKey??
+                if (roleChoice == "1") role = "Lege";
+                else if (roleChoice == "2") role = "Sykepleier";
+                else
+                {
+                    Console.WriteLine("\nSkriv 1 eller 2");
+                    roleChoice = "";
+                }
+            }
+            Console.WriteLine($"\nSkriv hvilken avdeling {name} jobber på:");
+            var department = Console.ReadLine();
+            register.employees.Add(new Employee(name, role, department, false));
+            Console.WriteLine($"\n{name} er registrert. Trykk på en tast for å gå " +
+                $"tilbake til hovedmenyen.");
+            Console.ReadKey();
         }
 
         //meny i app
         //lage instanse av Employee med dataen/input i app
         //register.addemployee(emp emp) for å pushe
-
-
     }
 }
